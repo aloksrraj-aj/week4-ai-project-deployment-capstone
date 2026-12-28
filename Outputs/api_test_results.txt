@@ -1,0 +1,77 @@
+IRIS FLOWER SPECIES PREDICTION SYSTEM — API TEST RESULTS
+====================================================================
+Executed UTC: 2026-12-28T18:28:45.331193+00:00
+Total Tests:  12
+Passed:       12
+Failed:       0
+Target:       Flask built-in test_client()
+====================================================================
+
+[PASS] T1: Health Endpoint (GET /health)
+  Request:  GET /health
+  Status:   Expected 200 | Actual 200
+  Response: {"status": "healthy", "model_loaded": true, "model_name": "Tuned SVM (GridSearchCV)", "model_version": "1.0.0"}
+
+[PASS] T2: Model Info Endpoint (GET /api/info)
+  Request:  GET /api/info
+  Status:   Expected 200 | Actual 200
+  Response: {"application": "Iris Flower Species Prediction System", "organization": "YuvaIntern Week 4 Capstone", "model_loaded": true, "model_name": "Tuned SVM (GridSearchCV)", "model_version": "1.0.0", "training_date_utc": "2026-12-28T18:28:42.499443+00:00", "features": [{"name": "sepal_length", "label": "Sepal Length", "unit": "cm", "min_cm": 0.1, "max_cm": 20.0, "typical_range": "4.3 \u2013 7.9 cm"}, {"name": "sepal_width", "label": "Sepal Width", "unit": "cm", "min_cm": 0.1, "max_cm": 15.0, "typical_range": "2.0 \u2013 4.4 cm"}, {"name": "petal_length", "label": "Petal Length", "unit": "cm", "min_cm": 0.1, "max_cm": 20.0, "typical_range": "1.0 \u2013 6.9 cm"}, {"name": "petal_width", "label": "Petal Width", "unit": "cm", "min_cm": 0.1, "max_cm": 10.0, "typical_range": "0.1 \u2013 2.5 cm"}], "supported_classes": [{"key": "setosa", "display_name": "Iris Setosa", "description": "Compact flower with distinctly short, narrow petals and relatively wide sepals. Linearly separable from the other two species in the classic Iris dataset."}, {"key": "versicolor", "display_name": "Iris Versicolor", "description": "Medium-sized blue flag iris displaying balanced petal and sepal proportions. Overlaps slightly near the boundary with Iris Virginica."}, {"key": "virginica", "display_name": "Iris Virginica", "description": "Largest species among the three classes, characterized by long, broad petals and tall stems with deep violet-purple coloration."}], "endpoints": {"GET /": "Web application homepage", "POST /predict": "HTML form prediction", "POST /api/predict": "JSON prediction API", "GET /health": "Service and model health check", "GET /api/info": "Model feature and class specification"}}
+
+[PASS] T3: Valid JSON Prediction — Typical Iris Setosa
+  Request:  POST /api/predict
+  Payload:  {"sepal_length": 5.1, "sepal_width": 3.5, "petal_length": 1.4, "petal_width": 0.2}
+  Status:   Expected 200 | Actual 200
+  Response: {"status": "success", "predicted_species": "Iris Setosa", "species_key": "setosa", "predicted_class_index": 0, "confidence": 0.9731, "confidence_percent": 97.31, "probabilities": {"setosa": 0.9731, "versicolor": 0.0167, "virginica": 0.0102}, "message": "Predicted species: Iris Setosa with 97.31% model probability.", "submitted_measurements": {"sepal_length": 5.1, "sepal_width": 3.5, "petal_length": 1.4, "petal_width": 0.2}, "model": {"name": "Tuned SVM (GridSearchCV)", "version": "1.0.0"}}
+
+[PASS] T4: Valid JSON Prediction — Typical Iris Versicolor
+  Request:  POST /api/predict
+  Payload:  {"sepal_length": 5.9, "sepal_width": 3.0, "petal_length": 4.2, "petal_width": 1.5}
+  Status:   Expected 200 | Actual 200
+  Response: {"status": "success", "predicted_species": "Iris Versicolor", "species_key": "versicolor", "predicted_class_index": 1, "confidence": 0.9122, "confidence_percent": 91.22, "probabilities": {"setosa": 0.0186, "versicolor": 0.9122, "virginica": 0.0692}, "message": "Predicted species: Iris Versicolor with 91.22% model probability.", "submitted_measurements": {"sepal_length": 5.9, "sepal_width": 3.0, "petal_length": 4.2, "petal_width": 1.5}, "model": {"name": "Tuned SVM (GridSearchCV)", "version": "1.0.0"}}
+
+[PASS] T5: Missing Feature (petal_width omitted)
+  Request:  POST /api/predict
+  Payload:  {"sepal_length": 5.1, "sepal_width": 3.5, "petal_length": 1.4}
+  Status:   Expected 400 | Actual 400
+  Response: {"error": "Validation Error", "message": "One or more input measurements are invalid.", "details": ["Missing required measurement: 'petal_width' (Petal Width)."]}
+
+[PASS] T6: Invalid String Input (sepal_length='abc')
+  Request:  POST /api/predict
+  Payload:  {"sepal_length": "abc", "sepal_width": 3.5, "petal_length": 1.4, "petal_width": 0.2}
+  Status:   Expected 400 | Actual 400
+  Response: {"error": "Validation Error", "message": "One or more input measurements are invalid.", "details": ["'sepal_length' (Sepal Length) must be a valid numeric value."]}
+
+[PASS] T7: Negative Measurement (petal_length=-2.0)
+  Request:  POST /api/predict
+  Payload:  {"sepal_length": 5.1, "sepal_width": 3.5, "petal_length": -2.0, "petal_width": 0.2}
+  Status:   Expected 400 | Actual 400
+  Response: {"error": "Validation Error", "message": "One or more input measurements are invalid.", "details": ["'petal_length' (Petal Length) must be greater than 0 cm (received -2.0)."]}
+
+[PASS] T8: Unreasonable Out-of-Range Input (sepal_length=99.0)
+  Request:  POST /api/predict
+  Payload:  {"sepal_length": 99.0, "sepal_width": 3.5, "petal_length": 1.4, "petal_width": 0.2}
+  Status:   Expected 400 | Actual 400
+  Response: {"error": "Validation Error", "message": "One or more input measurements are invalid.", "details": ["'sepal_length' (Sepal Length) is outside the reasonable range (0.1\u201320.0 cm; received 99.0)."]}
+
+[PASS] T9: Invalid Request Format (JSON array instead of object)
+  Request:  POST /api/predict
+  Payload:  [5.1, 3.5, 1.4, 0.2]
+  Status:   Expected 400 | Actual 400
+  Response: {"error": "Invalid Request Format", "message": "JSON payload must be an object containing sepal_length, sepal_width, petal_length, and petal_width."}
+
+[PASS] T10: Unsupported Content-Type (plain text body)
+  Request:  POST /api/predict
+  Payload:  sepal_length=5.1
+  Status:   Expected 415 | Actual 415
+  Response: {"error": "Unsupported Media Type", "message": "Request Content-Type must be application/json with a valid JSON body."}
+
+[PASS] T11: Malformed JSON Body
+  Request:  POST /api/predict
+  Payload:  {"sepal_length": 5.1, 
+  Status:   Expected 400 | Actual 400
+  Response: {"error": "Malformed JSON", "message": "The request body could not be parsed as valid JSON."}
+
+[PASS] T12: Unknown API Endpoint Returns JSON 404 (No Traceback)
+  Request:  GET /api/does-not-exist
+  Status:   Expected 404 | Actual 404
+  Response: {"error": "Not Found", "message": "The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again."}

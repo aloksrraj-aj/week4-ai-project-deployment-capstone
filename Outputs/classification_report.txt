@@ -1,0 +1,30 @@
+Classification Report — Tuned SVM (GridSearchCV)
+Generated UTC: 2026-12-28T18:28:42.491836+00:00
+Test set size: 30 samples (stratified 20% hold-out, random_state=42)
+Best GridSearchCV params: {"C": 0.1, "kernel": "linear"}
+Best CV F1 macro: 0.9749
+====================================================================
+
+              precision    recall  f1-score   support
+
+      setosa     1.0000    1.0000    1.0000        10
+  versicolor     0.9000    0.9000    0.9000        10
+   virginica     0.9000    0.9000    0.9000        10
+
+    accuracy                         0.9333        30
+   macro avg     0.9333    0.9333    0.9333        30
+weighted avg     0.9333    0.9333    0.9333        30
+
+Confusion Matrix (rows=actual, cols=predicted):
+Classes: [np.str_('setosa'), np.str_('versicolor'), np.str_('virginica')]
+[[10  0  0]
+ [ 0  9  1]
+ [ 0  1  9]]
+
+Multiclass ROC-AUC (OvR Macro): 0.9900
+Per-class ROC-AUC: {
+  "setosa": 1.0,
+  "versicolor": 0.985,
+  "virginica": 0.985,
+  "macro_average_curve": 0.9942
+}

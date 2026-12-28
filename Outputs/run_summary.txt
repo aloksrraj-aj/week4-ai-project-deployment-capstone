@@ -1,0 +1,25 @@
+IRIS FLOWER SPECIES PREDICTION SYSTEM — TRAINING RUN SUMMARY
+================================================================
+Training Date (UTC):       2026-12-28T18:28:42.499443+00:00
+Python Version:            3.13.5
+Scikit-learn Version:      1.10.0
+Dataset:                   Scikit-learn Iris Flower Dataset (150 samples, 4 features)
+Train/Test Split:          120 train / 30 test (stratified, random_state=42)
+Selected Model:            Tuned SVM (GridSearchCV)
+Best Hyperparameters:      {"C": 0.1, "kernel": "linear"}
+GridSearchCV Combinations: 30
+Best 5-Fold CV F1 Macro:   0.9749
+Test Accuracy:             0.9333 (93.33%)
+Test Precision (Macro):    0.9333
+Test Recall (Macro):       0.9333
+Test F1 Score (Macro):     0.9333
+Test ROC-AUC (OvR Macro):  0.9900
+Model File:                model/iris_model.joblib (6,494 bytes)
+Serialization Check:       PASS
+
+Worked Z-Score Standardization Example (First Test Sample):
+  Actual: setosa | Predicted: setosa
+  sepal length (cm)   : (4.40 - 5.8417) / 0.8374 = -1.7216
+  sepal width (cm)    : (3.00 - 3.0483) / 0.4467 = -0.1082
+  petal length (cm)   : (1.30 - 3.7700) / 1.7611 = -1.4025
+  petal width (cm)    : (0.20 - 1.2050) / 0.7595 = -1.3233

@@ -1,0 +1,32 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\aloks\Downloads\iris-capstone-hub-dec-28-2026-11-24-24-pm\capstone_project\Week4_AI_Capstone\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\aloks\Downloads\iris-capstone-hub-dec-28-2026-11-24-24-pm\capstone_project\Week4_AI_Capstone
+collecting ... collected 24 items
+
+tests/test_app.py::test_model_file_exists_and_loads PASSED               [  4%]
+tests/test_app.py::test_model_metadata_exists_and_valid PASSED           [  8%]
+tests/test_app.py::test_model_serialization_consistency PASSED           [ 12%]
+tests/test_app.py::test_validation_accepts_valid_measurements PASSED     [ 16%]
+tests/test_app.py::test_validation_rejects_invalid_measurements[payload0] PASSED [ 20%]
+tests/test_app.py::test_validation_rejects_invalid_measurements[payload1] PASSED [ 25%]
+tests/test_app.py::test_validation_rejects_invalid_measurements[payload2] PASSED [ 29%]
+tests/test_app.py::test_validation_rejects_invalid_measurements[payload3] PASSED [ 33%]
+tests/test_app.py::test_validation_rejects_invalid_measurements[payload4] PASSED [ 37%]
+tests/test_app.py::test_validation_rejects_invalid_measurements[payload5] PASSED [ 41%]
+tests/test_app.py::test_validation_rejects_invalid_measurements[payload6] PASSED [ 45%]
+tests/test_app.py::test_validation_rejects_invalid_measurements[payload7] PASSED [ 50%]
+tests/test_app.py::test_validation_rejects_invalid_measurements[payload8] PASSED [ 54%]
+tests/test_app.py::test_validation_rejects_invalid_measurements[payload9] PASSED [ 58%]
+tests/test_app.py::test_homepage_renders PASSED                          [ 62%]
+tests/test_app.py::test_health_endpoint PASSED                           [ 66%]
+tests/test_app.py::test_api_info_endpoint PASSED                         [ 70%]
+tests/test_app.py::test_form_predict_valid PASSED                        [ 75%]
+tests/test_app.py::test_form_predict_invalid_returns_400 PASSED          [ 79%]
+tests/test_app.py::test_api_predict_valid_probabilities_sum_to_one PASSED [ 83%]
+tests/test_app.py::test_api_predict_rejects_bad_content_type PASSED      [ 87%]
+tests/test_app.py::test_api_predict_rejects_malformed_json PASSED        [ 91%]
+tests/test_app.py::test_unknown_api_route_returns_json_404 PASSED        [ 95%]
+tests/test_app.py::test_api_predict_rejects_non_object_json_array PASSED [100%]
+
+============================= 24 passed in 3.14s ==============================
