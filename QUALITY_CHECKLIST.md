@@ -1,30 +1,73 @@
-# QUALITY_CHECKLIST.md — Honest Verification Audit
+# QUALITY_CHECKLIST.md — Final Evidence-Based Verification Audit
 
-Status Legend:
-- **PASS**: Actually verified in the generation environment.
-- **NOT TESTED**: Requires Python ML packages (`scikit-learn`, `flask`, `pytest`, etc.) not installed in the generator sandbox. Run `RUN_FIRST.bat` locally to execute and verify.
-- **PENDING**: Requires manual action by the student (screenshots, GitHub upload, Render deployment, final portal upload).
-- **FAIL**: A real defect exists.
+**Project:** Iris Flower Species Prediction System  
+**Programme:** YuvaIntern — Week 4 AI Project Deployment & Capstone
 
-| # | Check Item | Status | Notes |
-| :- | :--- | :--- | :--- |
-| 1 | All required Python files exist (`app.py`, `train_model.py`, `test_api.py`, `tests/test_app.py`, `generate_report.py`, `generate_presentation.py`, `generate_docs.py`) | PASS | Created under `Week4_AI_Capstone/` |
-| 2 | Python syntax verified with `python3 -m py_compile` | PASS | Verified zero syntax errors across all 7 `.py` files |
-| 3 | Dependencies listed in `requirements.txt` | PASS | Flask, Gunicorn, scikit-learn, pandas, numpy, matplotlib, seaborn, joblib, python-docx, python-pptx, pytest |
-| 4 | Data leakage avoided (Scaler inside `Pipeline`, fit only on train folds) | PASS | Reviewed in `train_model.py` |
-| 5 | Model training script execution (`train_model.py`) | NOT TESTED | Run `RUN_FIRST.bat` locally (ML packages unavailable in sandbox) |
-| 6 | Model serialization & reload check (`model/iris_model.joblib`) | NOT TESTED | Generated & verified automatically by `train_model.py` |
-| 7 | CSV, JSON, TXT, PNG outputs generated | NOT TESTED | Generated automatically by `train_model.py` and `test_api.py` |
-| 8 | Flask app routes & strict input validation implemented | PASS | `/`, `/predict`, `/api/predict`, `/health`, `/api/info` |
-| 9 | HTML/CSS/JS frontend complete with local Iris photography | PASS | Zero hardcoded predictions; calls `/api/predict` |
-| 10 | `test_api.py` (12 checks) and `tests/test_app.py` execution | NOT TESTED | Executed automatically inside `RUN_FIRST.bat`; logs saved to `outputs/api_test_results.txt` and `outputs/pytest_results.txt` |
-| 11 | Downloadable valid Word report (`Week4_Capstone_Report.docx`) | PASS | Valid OOXML `.docx` draft template built; auto-rebuilt with real numbers by `generate_report.py` |
-| 12 | Downloadable valid PowerPoint (`Week4_Capstone_Presentation.pptx`) | PASS | Valid OOXML `.pptx` draft deck (12 slides) built; auto-rebuilt with real charts by `generate_presentation.py` |
-| 13 | Beginner guide (`beginner_guide.docx`) & 35 Viva Q&A (`viva_questions.docx`) | PASS | Valid OOXML `.docx` files included |
-| 14 | `README.md`, `.gitignore`, `.env.example`, `Procfile` present | PASS | `.gitignore` intentionally keeps `model/iris_model.joblib` |
-| 15 | `Week4_Capstone_Project.zip` integrity verified | PASS | Real JSZip archive with exact folder tree & bundled images |
-| 16 | Zero fake metrics or placeholder success claims | PASS | No fabricated accuracies, confusion counts, or Render URLs |
-| 17 | Live evidence screenshots captured | PENDING | Follow `screenshots/screenshot_instructions.md` after running locally |
-| 18 | GitHub repository upload | PENDING | Upload extracted `Week4_AI_Capstone/` contents (after running `RUN_FIRST.bat`) |
-| 19 | Render cloud deployment & public URL verification | PENDING | Configure Build `pip install -r requirements.txt` & Start `gunicorn app:app` |
-| 20 | Final YuvaIntern portal submission | PENDING | Upload regenerated final Word report, GitHub URL, Render URL, and description |
+## Status legend
+
+- **PASS** — supported by an execution result, screenshot or repository/deployment evidence available for this project.
+- **PARTIAL** — implementation or evidence exists, but one part still needs a fresh check or stronger proof.
+- **PENDING** — requires the student's final manual action.
+- **FAIL** — a confirmed defect exists.
+
+> Do not mark an item PASS merely because a file or feature was planned. Keep the evidence (test log, screenshot, repository page or live URL) with the submission.
+
+## Verification table
+
+| # | Check item | Status | Evidence / action |
+|---:|---|---|---|
+| 1 | Required application and supporting Python files are present | PASS | Project structure and repository contents were reviewed. |
+| 2 | Python syntax check across the seven project scripts | PASS | Earlier `py_compile` verification reported zero syntax errors. Re-run after any code edits. |
+| 3 | Runtime dependencies are declared | PASS | `requirements.txt` includes the Flask, ML, testing and document-generation dependencies used by the project. |
+| 4 | Data leakage prevention | PASS | `StandardScaler` is included in the model pipeline so scaling is fitted within training folds. |
+| 5 | Model training and evaluation | PASS | A trained model was used by the deployed application; recorded evaluation results are documented in the final report and README. |
+| 6 | Model artefact serialization and loading | PASS | The deployed service loaded the model and served predictions. Confirm `model/iris_model.joblib` and metadata are present in the repository. |
+| 7 | Evaluation outputs and charts | PARTIAL | Training/evaluation outputs were generated for the report. Confirm the expected CSV/JSON/TXT/PNG files are committed if the rubric requires them. |
+| 8 | Flask routes and input validation | PASS | Homepage, prediction, health and API-info screens/endpoints were exercised; invalid values produced a validation error. |
+| 9 | Frontend integration | PASS | Live homepage and prediction-result screenshots show the frontend receiving model predictions. |
+| 10 | Automated pytest suite | PASS | Terminal evidence shows **24 passed**. Preserve `outputs/pytest_results.txt` and the screenshot. |
+| 11 | REST API test suite (`test_api.py`) | PARTIAL | The project describes 12 API checks. Keep PASS only if `outputs/api_test_results.txt` confirms all 12 passed against the intended local/live base URL. |
+| 12 | Word report | PASS | Final report prepared. Open the DOCX and PDF once to check page breaks, figures, captions and references before upload. |
+| 13 | PowerPoint presentation | PARTIAL | Presentation file is part of the project deliverables. Open and review all slides; confirm charts and metrics match the final report. |
+| 14 | Beginner guide and viva Q&A | PASS | Supporting documents are included in the project package; they are optional supporting materials unless the programme specifically requests them. |
+| 15 | README and `.gitignore` / deployment configuration | PASS | README updated to remove the obsolete statement that model training and tests were never executed. Verify the committed README matches this final version. |
+| 16 | ZIP archive integrity and folder structure | PARTIAL | Open the ZIP and confirm it extracts without errors and contains the final source, model artefact and required assets. |
+| 17 | Evidence screenshots | PASS | Evidence set includes homepage, three class predictions, invalid-input validation, Render deployment, GitHub repository and automated tests. |
+| 18 | GitHub repository publication | PASS | Public repository: https://github.com/aloksrraj-aj/week4-ai-project-deployment-capstone. Confirm latest README, checklist and final report are committed. |
+| 19 | Render deployment | PASS | Render dashboard screenshot showed **Deploy succeeded / Live** and the app was opened publicly. Recheck the health endpoint immediately before submission because free instances can sleep or temporarily return gateway errors. |
+| 20 | Final YuvaIntern portal submission | PENDING | Upload the final report and provide the repository URL, verified live URL and a concise project description. Submit only after opening each link. |
+
+## Recorded model results
+
+| Metric | Recorded result |
+|---|---:|
+| Best cross-validation macro F1 | 0.9749 |
+| Held-out test accuracy | 93.33% |
+| Held-out test macro precision | 93.33% |
+| Held-out test macro recall | 93.33% |
+| Held-out test macro F1 | 93.33% |
+| Multiclass ROC-AUC (OvR) | 0.9900 |
+
+The untuned SVM's recorded test accuracy was 96.67%, while the GridSearchCV-selected SVM's was 93.33%. The tuned model was selected on cross-validation macro F1. Do not describe the tuned model as having the highest test accuracy.
+
+## Final checks before portal upload
+
+1. Open the GitHub repository and confirm the latest commit contains the final `README.md`, this `QUALITY_CHECKLIST.md`, report, source code and model artefact.
+2. Open the Render application. If it is waking from inactivity, wait and refresh.
+3. Open `https://iris-flower-prediction-m40d.onrender.com/health`. Confirm a successful response and `model_loaded: true` (or the equivalent healthy status returned by the app).
+4. Open `https://iris-flower-prediction-m40d.onrender.com/api/info`.
+5. Submit one valid prediction and one invalid input to verify both normal and validation paths.
+6. Confirm the 24-pass pytest log and, separately, the API test log. Do not infer API test success from pytest success.
+7. Open the final Word/PDF report and presentation. Ensure no placeholders, stale claims or mismatched metrics remain.
+8. Upload the requested report to the YuvaIntern portal and paste the exact repository and live deployment URLs.
+
+## Submission links
+
+- **GitHub:** https://github.com/aloksrraj-aj/week4-ai-project-deployment-capstone
+- **Render:** https://iris-flower-prediction-m40d.onrender.com
+- **Health check:** https://iris-flower-prediction-m40d.onrender.com/health
+- **API information:** https://iris-flower-prediction-m40d.onrender.com/api/info
+
+## Audit note
+
+This checklist distinguishes evidence already seen from checks that still need confirmation. A successful Render deployment screenshot is evidence of deployment at that time; it is not a guarantee of uninterrupted availability. Likewise, 24 passing pytest tests do not prove that the separate 12-case API suite passed. Keep those claims tied to their respective logs.
