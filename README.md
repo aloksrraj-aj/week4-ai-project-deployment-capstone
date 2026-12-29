@@ -1,158 +1,84 @@
 # Iris Flower Species Prediction System
 
-**YuvaIntern — Week 4 Task: AI Project Deployment & Capstone**
+**YuvaIntern — Week 4: AI Project Deployment & Capstone**
 
-An end-to-end Python Machine Learning web application that predicts the species of an Iris flower (*Iris Setosa*, *Iris Versicolor*, or *Iris Virginica*) from four morphological measurements (in centimeters), built with Scikit-learn, Joblib, Flask, Gunicorn, HTML5, CSS3, and JavaScript.
+A full-stack machine-learning application that predicts one of three Iris species—Setosa, Versicolor, or Virginica—from four flower measurements (in centimetres). The project uses Python, scikit-learn, Joblib, Flask, Gunicorn, HTML, CSS and JavaScript.
 
----
+## Live project
 
-## Project Overview
+- **Live application:** https://iris-flower-prediction-m40d.onrender.com
+- **GitHub repository:** https://github.com/aloksrraj-aj/week4-ai-project-deployment-capstone
+- **Health endpoint:** https://iris-flower-prediction-m40d.onrender.com/health
+- **API information:** https://iris-flower-prediction-m40d.onrender.com/api/info
 
-This capstone project demonstrates the complete lifecycle of a deployable Machine Learning system:
-- Leakage-free preprocessing using `StandardScaler` inside Scikit-learn `Pipeline` objects.
-- Model comparison across Logistic Regression, Random Forest, and Support Vector Machine (SVM) using Stratified 5-Fold Cross-Validation.
-- Systematic hyperparameter tuning (`GridSearchCV`) on the SVM pipeline scored with F1 macro.
-- Held-out test evaluation (Accuracy, Precision macro, Recall macro, F1 macro, One-vs-Rest multiclass ROC-AUC), confusion matrix, ROC curves, and worked numerical calculations.
-- Complete pipeline serialization with Joblib (`model/iris_model.joblib`) plus reload consistency verification.
-- Validated Flask web application and JSON REST API with safe error handling (no stack traces leaked).
-- Automated `pytest` (`outputs/pytest_results.txt`) and 12-case REST API test suites (`outputs/api_test_results.txt`, supporting live `API_BASE_URL`).
-- Automated generation of the evidence-based Word report, PowerPoint deck, beginner guide, and viva Q&A.
-- Production-ready deployment configuration (`Procfile` + `requirements.txt`) for Render.
+> Render's free instance may sleep after inactivity. The first request can take longer while it wakes up. If the site temporarily shows a gateway error, wait briefly, refresh, and check `/health`. A successful deployment status in the Render dashboard does not by itself guarantee every later request will be available, so verify the public endpoints before submission.
 
-> **Important Note on Verification:** Python ML libraries (`scikit-learn`, `flask`, `pandas`, `joblib`, etc.) were unavailable inside the initial generator sandbox. Therefore, **no metrics or test results are fabricated**. Run `RUN_FIRST.bat` (Windows) or `./run_first.sh` (macOS/Linux) once on your computer to execute training, run tests, generate charts, save `model/iris_model.joblib`, and rebuild the final Word report and PowerPoint with **real computed numbers**.
+## Project summary
 
----
+The application demonstrates a practical ML workflow:
 
-## Features
-
-- Interactive, responsive web UI (clean white canvas, deep purple & forest green accents, bundled botanical Iris images).
-- Real-time species prediction with class probability breakdown and submitted measurement summary.
-- Strict backend input validation rejecting missing keys, empty strings, booleans, non-numeric values, NaN/Inf, zero/negative numbers, and unreasonable values.
-- REST JSON API (`POST /api/predict`) plus health (`GET /health`) and metadata (`GET /api/info`) endpoints.
-- Graceful error handling returning proper HTTP status codes (400, 404, 415, 500, 503).
-
----
+1. Load and inspect the built-in Iris dataset.
+2. Split the data into training and held-out test sets using stratification.
+3. Compare Logistic Regression, Random Forest and Support Vector Machine models using stratified cross-validation.
+4. Tune the SVM pipeline using `GridSearchCV` and macro F1.
+5. Evaluate the selected model on the held-out test set.
+6. Save the complete preprocessing-and-model pipeline with Joblib.
+7. Serve predictions through a Flask web interface and JSON API.
+8. Validate inputs and run automated tests.
+9. Deploy the application to Render.
 
 ## Dataset
 
-Built-in Scikit-learn Iris dataset (`sklearn.datasets.load_iris()`):
-- **Samples:** 150 total (balanced: 50 per species)
-- **Features (cm):** `sepal length`, `sepal width`, `petal length`, `petal width`
-- **Target Classes:** `setosa`, `versicolor`, `virginica`
-- **Split:** 80% training (120) / 20% untouched test (30), `stratify=y`, `random_state=42`
+The project uses scikit-learn's built-in Iris dataset.
 
----
+- 150 observations, with 50 observations per class.
+- Four numerical features, measured in centimetres:
+  - Sepal length
+  - Sepal width
+  - Petal length
+  - Petal width
+- Three target classes: Setosa, Versicolor and Virginica.
+- The documented split is 80% training and 20% held-out testing, with stratification and `random_state=42`.
 
-## Technologies Used
+## Model evaluation
 
-- Python 3.11+
-- Scikit-learn, Pandas, NumPy, Joblib
-- Matplotlib, Seaborn
-- Flask, Gunicorn
-- HTML5, CSS3, Vanilla JavaScript
-- Pytest
-- Python-docx, Python-pptx
+The recorded evaluation results for the submitted model are:
 
----
+| Metric | Recorded result |
+|---|---:|
+| Best cross-validation macro F1 | 0.9749 |
+| Held-out test accuracy | 93.33% |
+| Held-out test macro precision | 93.33% |
+| Held-out test macro recall | 93.33% |
+| Held-out test macro F1 | 93.33% |
+| Multiclass ROC-AUC (OvR) | 0.9900 |
 
-## Project Architecture & Folder Structure
+The untuned SVM test accuracy was recorded as 96.67%, while the GridSearchCV-selected SVM achieved 93.33% on the held-out test set. The tuned model was selected using cross-validation macro F1, not by choosing the highest test-set score. The test set is held out for final evaluation and should not be used to tune model parameters.
 
-```text
-Week4_AI_Capstone/
-├── app.py                              # Flask web app & REST API
-├── train_model.py                      # ML training, CV, GridSearchCV, charts & Joblib export
-├── test_api.py                         # 12 automated API tests (live API_BASE_URL ready) -> outputs/api_test_results.txt
-├── generate_report.py                  # Builds report/Week4_Capstone_Report.docx from real outputs
-├── generate_presentation.py            # Builds presentation/Week4_Capstone_Presentation.pptx
-├── generate_docs.py                    # Builds docs/beginner_guide.docx & viva_questions.docx
-├── RUN_FIRST.bat                       # One-click Windows setup, train, test & doc rebuild
-├── run_first.sh                        # macOS/Linux equivalent script
-├── requirements.txt                    # Python dependencies
-├── Procfile                            # Render startup command (web: gunicorn app:app)
-├── .gitignore                          # Excludes .venv, caches, .env (keeps model/*.joblib)
-├── .env.example                        # Environment variable template (no secrets)
-├── README.md                           # Project documentation
-├── QUALITY_CHECKLIST.md                # Honest PASS / NOT TESTED / PENDING verification audit
-├── YuvaIntern_Submission_Description.txt
-├── model/
-│   ├── iris_model.joblib               # Generated by train_model.py
-│   └── model_metadata.json             # Generated by train_model.py
-├── templates/
-│   └── index.html                      # Flask homepage dashboard
-├── static/
-│   ├── style.css                       # Responsive purple/green styling
-│   ├── script.js                       # Progressive enhancement calling /api/predict
-│   └── images/                         # Bundled botanical Iris photos
-├── outputs/                            # Generated CSV, JSON, TXT & PNG evidence
-├── tests/
-│   └── test_app.py                     # Pytest unit & integration tests
-├── docs/
-│   ├── beginner_guide.docx             # Generated by generate_docs.py
-│   └── viva_questions.docx             # 35 viva Q&A pairs
-├── report/
-│   └── Week4_Capstone_Report.docx      # Final evidence-based Word report
-├── presentation/
-│   └── Week4_Capstone_Presentation.pptx
-└── screenshots/
-    └── screenshot_instructions.md      # Exact screenshots to capture for submission
-```
+*These figures describe the recorded run. If you retrain the model, update this section and the report from the newly generated output files rather than assuming the values remain unchanged.*
 
----
+## Application features
 
-## Quick Start (One-Click on Windows)
+- Responsive browser-based prediction interface.
+- Predictions and class-probability display.
+- Input validation for missing, empty, non-numeric, boolean, non-finite, non-positive and out-of-range values.
+- JSON REST API.
+- Health and model-metadata endpoints.
+- Safe error responses without exposing stack traces.
 
-1. Extract `Week4_Capstone_Project.zip` to a folder on your PC.
-2. Make sure **Python 3.11+** is installed (with **"Add Python to PATH"** checked during installation).
-3. Double-click **`RUN_FIRST.bat`**.
-4. Wait 1–2 minutes until you see **`ALL STEPS COMPLETED SUCCESSFULLY!`**.
-   - This automatically creates `.venv`, installs dependencies, trains & tunes the model, saves `model/iris_model.joblib`, runs `test_api.py` and `pytest`, and regenerates `Week4_Capstone_Report.docx` and `Week4_Capstone_Presentation.pptx` with **actual measured metrics and charts**.
+## API reference
 
-## Manual Installation & Execution
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/` | Web application |
+| `POST` | `/predict` | HTML form prediction |
+| `POST` | `/api/predict` | JSON prediction |
+| `GET` | `/health` | Service and model health |
+| `GET` | `/api/info` | Model and feature metadata |
 
-```bash
-# 1. Create and activate virtual environment
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS / Linux:
-source .venv/bin/activate
+### Example request
 
-# 2. Install dependencies
-pip install -r requirements.txt
-
-# 3. Train, evaluate, tune, plot, and serialize the model
-python train_model.py
-
-# 4. Run API tests and pytest (saves logs to outputs/)
-python test_api.py
-python -m pytest -v > outputs/pytest_results.txt 2>&1
-# Optional: test a live deployed Render URL too:
-# API_BASE_URL=https://<your-app>.onrender.com python test_api.py
-
-# 5. Rebuild Word report, PowerPoint, and docs with actual results
-python generate_report.py
-python generate_presentation.py
-python generate_docs.py
-
-# 6. Start the Flask web application
-python app.py
-```
-
-Open `http://127.0.0.1:5000` in your browser.
-
----
-
-## API Documentation
-
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `GET` | `/` | Renders the interactive HTML homepage |
-| `POST` | `/predict` | Accepts HTML form data and renders result/error |
-| `POST` | `/api/predict` | Accepts JSON measurements and returns JSON prediction |
-| `GET` | `/health` | Returns service health and model load status |
-| `GET` | `/api/info` | Returns feature bounds, supported classes, and metadata |
-
-### Example JSON Request (`POST /api/predict`)
+Send a `POST` request to `/api/predict` with `Content-Type: application/json`:
 
 ```json
 {
@@ -163,74 +89,125 @@ Open `http://127.0.0.1:5000` in your browser.
 }
 ```
 
-### Example JSON Response Schema (`200 OK`)
-
-*(Example structure only — exact probabilities depend on your trained model artifact.)*
-
-```json
-{
-  "status": "success",
-  "predicted_species": "Iris Setosa",
-  "species_key": "setosa",
-  "predicted_class_index": 0,
-  "confidence": "<float from trained model>",
-  "confidence_percent": "<percent from trained model>",
-  "probabilities": {
-    "setosa": "<float>",
-    "versicolor": "<float>",
-    "virginica": "<float>"
-  },
-  "message": "Predicted species: Iris Setosa with <percent>% model probability.",
-  "submitted_measurements": {
-    "sepal_length": 5.1,
-    "sepal_width": 3.5,
-    "petal_length": 1.4,
-    "petal_width": 0.2
-  },
-  "model": {
-    "name": "Tuned SVM (GridSearchCV)",
-    "version": "1.0.0"
-  }
-}
-```
-
-### Example `curl` Command
+Example using curl:
 
 ```bash
-curl -X POST http://127.0.0.1:5000/api/predict \
+curl -X POST "https://iris-flower-prediction-m40d.onrender.com/api/predict" \
   -H "Content-Type: application/json" \
-  -d '{"sepal_length":5.1,"sepal_width":3.5,"petal_length":1.4,"petal_width":0.2}'
+  -d "{\"sepal_length\":5.1,\"sepal_width\":3.5,\"petal_length\":1.4,\"petal_width\":0.2}"
 ```
 
----
+The response contains the predicted species, confidence/probabilities, submitted measurements and model information. Exact probability values depend on the saved model artifact.
 
-## Deploying to Render
+## Technology stack
 
-1. Create a new **public** repository on GitHub (for example, `iris-flower-prediction-flask`).
-2. Upload all contents inside `Week4_AI_Capstone/` — **be sure `model/iris_model.joblib` and `model/model_metadata.json` are included** (do NOT upload `.venv/`).
-3. Sign in to [Render](https://render.com) and click **New +** → **Web Service**.
-4. Connect your GitHub repository.
-5. Configure:
-   - **Environment:** `Python 3`
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `gunicorn app:app`
-   - **Instance Type:** Free
-6. Click **Create Web Service** and monitor the deployment logs until status turns **Live**.
-7. Test your public URL in the browser and check:
-   - `https://<your-app>.onrender.com/health` → returns HTTP `200` with `"model_loaded": true`
-   - `https://<your-app>.onrender.com/api/info` → returns 4 features and 3 classes
+- Python
+- scikit-learn, NumPy, Pandas and Joblib
+- Flask and Gunicorn
+- HTML5, CSS3 and JavaScript
+- pytest
+- Matplotlib and Seaborn for evaluation visualisations
 
----
+## Repository structure
 
-## Screenshots
+```text
+Week4_AI_Capstone/
+├── app.py
+├── train_model.py
+├── test_api.py
+├── requirements.txt
+├── Procfile
+├── RUN_FIRST.bat
+├── run_first.sh
+├── README.md
+├── QUALITY_CHECKLIST.md
+├── model/
+│   ├── iris_model.joblib
+│   └── model_metadata.json
+├── templates/
+│   └── index.html
+├── static/
+│   ├── style.css
+│   ├── script.js
+│   └── images/
+├── tests/
+│   └── test_app.py
+├── outputs/
+├── report/
+├── presentation/
+├── docs/
+└── screenshots/
+```
 
-See `screenshots/screenshot_instructions.md` for the exact list of screenshots to capture from your running app, terminal, and Render deployment before finalizing your submission.
+Some generated files (for example, evaluation charts, logs, reports and model artefacts) are produced by the training and documentation scripts. Refer to the repository for the exact committed contents.
 
----
+## Run locally (Windows)
 
-## Limitations & Future Scope
+1. Install Python 3.11 or later and enable **Add Python to PATH** during installation.
+2. Clone or download this repository.
+3. Open a terminal in the project root.
+4. Run `RUN_FIRST.bat`, if included in the checked-out project. It creates the virtual environment, installs dependencies, trains the model, runs the automated checks and regenerates supporting documents.
+5. When the setup finishes, start the app if the script has not already started it:
 
-- The Iris dataset has only 150 records; test metrics can shift with small perturbations near the Versicolor/Virginica boundary.
-- Out-of-distribution measurements (other flower species) are still assigned to one of the three known Iris classes.
-- Free-tier Render instances sleep after inactivity, causing a cold-start delay on the first visit.
-- Future improvements: SHAP explainability, Docker + GitHub Actions CI/CD, batch CSV predictions, and drift monitoring.
+```bash
+.venv\Scripts\activate
+python app.py
+```
+
+6. Open `http://127.0.0.1:5000`.
+
+### Manual setup
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python train_model.py
+python test_api.py
+python -m pytest -v
+python app.py
+```
+
+To regenerate supporting documents, run the relevant `generate_*.py` scripts included in the repository.
+
+## Deployment on Render
+
+The deployed service uses the repository's `requirements.txt` and the Gunicorn start command:
+
+```bash
+gunicorn app:app
+```
+
+To verify the live service, open the health endpoint and confirm that it returns a successful response and indicates that the model is loaded. Then check `/api/info` and make a valid `/api/predict` request. If the service has been idle, allow time for the free instance to wake up.
+
+## Verification evidence
+
+The project evidence captured for this submission includes:
+
+- GitHub repository page.
+- Render deployment success and deployment logs.
+- Live application homepage.
+- Successful predictions for Setosa, Versicolor and Virginica.
+- Invalid-input validation response.
+- Automated pytest terminal output showing **24 passed**.
+
+Keep the original screenshots in the project's `screenshots/` folder and ensure the screenshots match the final deployed version. The API test result should be described as passing only when its saved test log confirms all expected checks.
+
+## Limitations and future improvements
+
+- The Iris dataset is small and is a classic educational dataset; results may vary with a different split or training configuration.
+- The classifier is designed for the three Iris classes and is not an open-set flower identification system.
+- Measurements outside the supported input bounds are rejected; plausible but unfamiliar flowers may still be classified as one of the known classes.
+- A free hosting instance may have a cold-start delay.
+- Possible future work includes model explainability, continuous integration, containerisation, batch predictions and monitoring for data drift.
+
+## Responsible interpretation
+
+This is an educational machine-learning demonstration, not a botanical diagnostic tool. Predictions depend on measurement quality and the training data. Do not interpret the model's confidence as a guarantee of correctness.
+
+## Author / submission
+
+**Project:** Iris Flower Species Prediction System  
+**Programme:** YuvaIntern — Week 4 AI Project Deployment & Capstone  
+**Repository:** https://github.com/aloksrraj-aj/week4-ai-project-deployment-capstone  
+**Deployment:** https://iris-flower-prediction-m40d.onrender.com
